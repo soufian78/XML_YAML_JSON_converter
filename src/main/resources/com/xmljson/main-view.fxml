@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.xmljson.controller.MainController">
+
+    <top>
+        <VBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="XSD Root Element:"/>
+
+            <TextField fx:id="rootNameField"
+                       promptText="Example: student"
+                       maxWidth="250"/>
+            <ComboBox fx:id="conversionType"
+                      prefWidth="250"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="15">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Input"/>
+                <TextArea fx:id="inputArea"
+                          promptText="Enter XML, JSON or YAML..."
+                          wrapText="true"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Output"/>
+                <TextArea fx:id="outputArea"
+                          promptText="Conversion result..."
+                          editable="false"
+                          wrapText="true"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button fx:id="convertButton" text="Convert"/>
+            <Button fx:id="generateXsdButton" text="Generate XSD"/>
+            <Button fx:id="copyButton" text="Copy"/>
+            <Button fx:id="clearButton" text="Clear"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
